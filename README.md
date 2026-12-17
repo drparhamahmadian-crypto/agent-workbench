@@ -1,8 +1,8 @@
 # Agent Workbench
 
-**Reusable decision checkpoints for agents.** Inspired by Fable’s approach to difficult tasks and refined with Astra’s input.
+**Reusable decision checkpoints for agents.** Inspired by the approaches observed while working with Fable 5.2 across different tasks, and refined with Astra’s input.
 
-The idea is to carry the method into the next task without paying for another separate planning pass. These are the original reviewed skill files, not summaries or shorter rewrites. The worked cases and checked-in supporting files are part of the release.
+Install the skill for the job at hand to carry over the checks and decision steps, without asking for a separate high-cost planning pass each time. These are the original reviewed skill files, not summaries or shorter rewrites. The worked cases and checked-in supporting files are part of the release.
 
 ## A check you can run
 
