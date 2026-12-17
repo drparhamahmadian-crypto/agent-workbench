@@ -1,6 +1,10 @@
 # Agent Workbench
 
-Ten small, installable skills adapted from Parham Ahmadian’s agent workflows. Each covers one kind of work and includes a fictional example with an expected result.
+Agent Workbench packages ten installable workflows for tasks where a strong model’s method matters: checking evidence, carrying decisions across sessions, and spotting incomplete work. The goal is to write the important decision steps down once, then test whether a lower-cost model can apply them without a separate high-cost planning pass.
+
+## What to test
+
+The collection grew out of comparing model approaches and refining the resulting workflows with AI assistance. The public examples are evaluation cases, not evidence that one named model beats another. To test the idea, run the same model on the same fictional task with and without the skill, then score both against the same expected result. Record model version, errors, completion and cost. The cases could also seed an evaluation or training dataset after separate review; this repository does not report a training run.
 
 | Skill | Use it for |
 | --- | --- |
