@@ -1,10 +1,16 @@
 # Agent Workbench
 
-Agent Workbench packages ten installable workflows for tasks where a strong model’s method matters: checking evidence, carrying decisions across sessions, and spotting incomplete work. The goal is to write the important decision steps down once, then test whether a lower-cost model can apply them without a separate high-cost planning pass.
+**Can a lower-cost model do better work if it’s given the right checkpoints?**
 
-## What to test
+Agent Workbench is a set of ten installable skills inspired by Fable’s approach to difficult tasks and refined with Astra’s input. The idea is to capture the steps that change the outcome, so another model can follow them without a separate expensive planning pass.
 
-The collection grew out of comparing model approaches and refining the resulting workflows with AI assistance. The public examples are evaluation cases, not evidence that one named model beats another. To test the idea, run the same model on the same fictional task with and without the skill, then score both against the same expected result. Record model version, errors, completion and cost. The cases could also seed an evaluation or training dataset after separate review; this repository does not report a training run.
+## A check you can try in a minute
+
+Say you asked for files A, B and C and received A, A and C. A row count says three out of three. The [record reconciliation skill](skills/record-reconciliation/SKILL.md) asks the agent to compare IDs, so it reports **B is missing and A arrived twice**.
+
+Each skill has a case like this, with a concrete result you can check. The handoff skill tests a different failure: an old plan survives, but the later instruction to wait for approval gets lost.
+
+## The skills
 
 | Skill | Use it for |
 | --- | --- |
@@ -19,16 +25,18 @@ The collection grew out of comparing model approaches and refining the resulting
 | [artifact-design](skills/artifact-design/SKILL.md) | Design a visual deliverable around what its reader must notice, compare or do, with checks for the final format. |
 | [revision-fidelity](skills/revision-fidelity/SKILL.md) | Revise a message or document without silently changing the sender's decisions, promises or uncertainty. |
 
-## Try one
+## Install one
 
-Copy the selected skill directory, including its `SKILL.md`, into your project's skill directory. For Codex, use `.agents/skills/`; for Claude Code, use `.claude/skills/`. Select or invoke the skill in your host, then try the example. These files use the shared skill format; live loading and model behaviour were not tested in either host for this release.
+Copy the skill folder, including its `SKILL.md`, into your project’s skill directory: `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Select or invoke the skill in your host and try its worked case. The public packages use a shared skill format, but live loading and behaviour have not been verified in either host for this release.
 
-## Verify the files
+## Measure what changes
 
-Run `python3 scripts/check_skills.py` from this repository. It checks that every skill is listed, that the frontmatter name matches its folder, and that there is a fictional check. It does not score model answers or prove automatic skill selection. Try an example manually with and without the skill to measure a behavioural difference.
+Run the same case with and without the skill, using the same model and inputs. Score both against the expected result and record the model version, errors and cost. That’s how to test whether the checkpoint helped, rather than assume the skill makes a cheaper model behave like Fable. The cases can also serve as starting points for evaluation or carefully reviewed training examples; no training run or model-ranking result is claimed here.
+
+Run `python3 scripts/check_skills.py` to check the repository index, skill names and example sections. That offline check does not measure model performance.
 
 ## Provenance
 
-These are newly written public editions of workflows developed and iterated with AI assistance. The repository does not include vendor instructions, archived conversations, local configuration, or third-party casebooks.
+The skills are public versions of workflows developed through iterative comparisons and reviews. They don’t contain private transcripts, internal prompts, local configuration or third-party casebooks.
 
 [MIT licence](LICENSE)
