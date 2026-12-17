@@ -1,18 +1,15 @@
+from hashlib import sha256
 from pathlib import Path
-import json
 import re
 
 root = Path(__file__).resolve().parents[1]
-readme = (root / "README.md").read_text()
-paths = sorted(root.glob("skills/*/SKILL.md"))
-assert paths, "No skills found"
-listed = set(re.findall(r"\]\(skills/([^/]+)/SKILL\.md\)", readme))
-assert listed == {p.parent.name for p in paths}, "README and skills disagree"
-for path in paths:
-    match = re.fullmatch(r"---\nname: ([a-z0-9-]+)\ndescription: (.+)\n---\n(.*)", path.read_text(), re.S)
-    assert match, f"Bad frontmatter: {path}"
-    name, description, body = match.groups()
-    assert name == path.parent.name, path
-    assert 0 < len(json.loads(description)) <= 1024, path
-    assert "## Fictional check" in body, path
-print(f"Verified {len(paths)} skill packages, index entries and example sections")
+expected = dict(line.split("  ", 1)[::-1] for line in (root / "SKILL-SHA256SUMS").read_text().splitlines())
+actual = {p.relative_to(root).as_posix() for p in (root / "skills").rglob("*") if p.is_file()}
+assert actual == set(expected), "Skill file inventory mismatch"
+for name, digest in expected.items():
+    assert sha256((root / name).read_bytes()).hexdigest() == digest, name
+skills = {p.split("/")[1] for p in expected if p.endswith("/SKILL.md")}
+assert skills == set(re.findall(r"\]\(skills/([^/]+)/SKILL\.md\)", (root / "README.md").read_text()))
+for name in skills:
+    assert f"\nname: {name}\n" in (root / "skills" / name / "SKILL.md").read_text()
+print(f"Verified {len(skills)} original skills and {len(expected)} file checksums")

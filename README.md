@@ -1,42 +1,35 @@
 # Agent Workbench
 
-**Can a lower-cost model do better work if it’s given the right checkpoints?**
+**Reusable decision checkpoints for agents.** Inspired by Fable’s approach to difficult tasks and refined with Astra’s input.
 
-Agent Workbench is a set of ten installable skills inspired by Fable’s approach to difficult tasks and refined with Astra’s input. The idea is to capture the steps that change the outcome, so another model can follow them without a separate expensive planning pass.
+The idea is to carry the method into the next task without paying for another separate planning pass. These are the original reviewed skill files, not summaries or shorter rewrites. The worked cases and checked-in supporting files are part of the release.
 
-## A check you can try in a minute
+## A check you can run
 
-Say you asked for files A, B and C and received A, A and C. A row count says three out of three. The [record reconciliation skill](skills/record-reconciliation/SKILL.md) asks the agent to compare IDs, so it reports **B is missing and A arrived twice**.
+A batch requests IDs A, B and C. The output contains A, A and C. A row count passes; the original Judgement skill’s inventory script catches both the duplicate and the missing item.
 
-Each skill has a case like this, with a concrete result you can check. The handoff skill tests a different failure: an old plan survives, but the later instruction to wait for approval gets lost.
+```sh
+printf 'A\nB\nC\n' > expected.txt
+printf 'A\nA\nC\n' > observed.txt
+python3 skills/fable-judgement/scripts/reconcile_ids.py expected.txt observed.txt
+```
 
-## The skills
+## Original skills
 
-| Skill | Use it for |
-| --- | --- |
-| [context-handoff](skills/context-handoff/SKILL.md) | Resume an interrupted task or hand work to another agent without losing changed requirements, unchecked results or decisions still open. |
-| [evidence-review](skills/evidence-review/SKILL.md) | Review claims against supplied sources, especially conflicting numbers, missing qualifications or comparisons drawn from unlike groups. |
-| [record-reconciliation](skills/record-reconciliation/SKILL.md) | Reconcile mismatched totals or validate a batch by comparing expected and delivered record IDs, not just row counts. |
-| [decision-brief](skills/decision-brief/SKILL.md) | Recommend an option when trade-offs matter or uncertain inputs might reverse the choice, using the person's actual constraints. |
-| [quantity-check](skills/quantity-check/SKILL.md) | Check break-even points, rates and rounded totals when a small arithmetic or scope change could alter a decision. |
-| [teaching-feedback](skills/teaching-feedback/SKILL.md) | Explain a worked attempt or give a targeted hint without replacing the learner's own reasoning. |
-| [review-findings](skills/review-findings/SKILL.md) | Review a code or design change by tying each finding to a requirement, affected caller and observable consequence. |
-| [document-qa](skills/document-qa/SKILL.md) | Verify a revised document or export for missing content, broken formatting and unintended changes before delivery. |
-| [artifact-design](skills/artifact-design/SKILL.md) | Design a visual deliverable around what its reader must notice, compare or do, with checks for the final format. |
-| [revision-fidelity](skills/revision-fidelity/SKILL.md) | Revise a message or document without silently changing the sender's decisions, promises or uncertainty. |
+- [artifact-design](skills/fable-artifact-design/SKILL.md): Design around the task and verify the finished medium.
+- [code-review](skills/fable-code-review/SKILL.md): Trace a review finding through real callers and requirements.
+- [decision-advice](skills/fable-decision-advice/SKILL.md): Compare alternatives and say what would reverse the choice.
+- [engineering](skills/fable-engineering/SKILL.md): Diagnose the first divergence and test the affected caller.
+- [judgement](skills/fable-judgement/SKILL.md): Reconcile conflicting totals and check batch completeness.
+- [quantitative-reasoning](skills/fable-quantitative-reasoning/SKILL.md): Check denominators, break-even points and rounding.
+- [service-operations](skills/fable-service-operations/SKILL.md): Verify that a transaction matches the authorised outcome.
+- [teaching-dialogue](skills/fable-teaching-dialogue/SKILL.md): Choose between explanation, feedback and coaching.
+- [writing-editing](skills/fable-writing-editing/SKILL.md): Revise wording without changing the author’s commitments.
 
-## Install one
+## Install and verify
 
-Copy the skill folder, including its `SKILL.md`, into your project’s skill directory: `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Select or invoke the skill in your host and try its worked case. The public packages use a shared skill format, but live loading and behaviour have not been verified in either host for this release.
+Copy a reviewed skill directory into the project’s skill directory: `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Some originals refer to optional tools or companion skills from their source environment. Those aren’t bundled unless listed above.
 
-## Measure what changes
-
-Run the same case with and without the skill, using the same model and inputs. Score both against the expected result and record the model version, errors and cost. That’s how to test whether the checkpoint helped, rather than assume the skill makes a cheaper model behave like Fable. The cases can also serve as starting points for evaluation or carefully reviewed training examples; no training run or model-ranking result is claimed here.
-
-Run `python3 scripts/check_skills.py` to check the repository index, skill names and example sections. That offline check does not measure model performance.
-
-## Provenance
-
-The skills are public versions of workflows developed through iterative comparisons and reviews. They don’t contain private transcripts, internal prompts, local configuration or third-party casebooks.
+Run `python3 scripts/check_skills.py` to verify the published package against its checksums. The release includes worked cases and a deterministic runnable check; it does not publish private earlier evaluation records or claim head-to-head model results. To compare model behaviour, run the same cases with and without a skill and record the model, settings, outcome and cost.
 
 [MIT licence](LICENSE)

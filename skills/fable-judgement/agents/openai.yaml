@@ -1,0 +1,6 @@
+interface:
+  display_name: "Fable Judgement"
+  short_description: "Trace record discrepancies, corrections and missing batch items"
+  default_prompt: "Use $fable-judgement to find which records explain the difference and correct the affected outputs."
+policy:
+  allow_implicit_invocation: true

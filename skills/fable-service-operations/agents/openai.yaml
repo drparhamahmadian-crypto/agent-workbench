@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fable Service Operations"
+  short_description: "Verify bookings, returns, charges and service records"

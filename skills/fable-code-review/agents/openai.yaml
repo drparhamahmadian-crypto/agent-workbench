@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fable Code Review"
+  short_description: "Check a patch, design or disputed review finding"

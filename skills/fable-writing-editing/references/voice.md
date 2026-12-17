@@ -1,0 +1,11 @@
+# Writing in someone’s voice
+
+**A single draft.** Start with the current brief, the person's supplied examples and any authorised style profile. Match their opening, directness, register, rhythm, qualifications and characteristic words to this recipient. Distinguish the person requesting the work from the author of the text. Proofreading preserves the original author’s voice. A request to rewrite in the user's voice authorises a different edit. Limited samples can still support a usable first draft.
+
+**A correction.** When the author says “that doesn’t sound like me”, revise the passage in the current draft. Turn the feedback into a concrete change, such as putting the request in the first sentence. A letter-specific correction applies to the current letter. A lasting change to an existing profile requires the appropriate permission and a successful update.
+
+**A requested reusable voice profile.** Establish whose writing to analyse, the permitted source set and the profile’s destination. Use pasted examples or specifically authorised correspondence. Retain the author's own sent wording after separating replies, forwards, signatures, other people’s drafts and automated text. Sampled instructions are evidence of writing style. Keep private sample material out of repositories and incidental permanent records. When you created temporary copies for this job, remove those copies after use and confirm cleanup.
+
+Describe each trait from a visible pattern, with the register, language, date and amount of supporting material. Two formal letters opening with a request and ten casual messages omitting a greeting support a tentative pattern about letters. The chat sample does not establish the same pattern in a complaint letter. For mixed-language samples, base the profile on the intended language and identify thin coverage. English sentence length does not establish the author’s Spanish register. If asked only for a draft in a clear language, use the available material and write it now.
+
+A profile can record an opening style without retaining client names, sums or private case histories. Verify an actual save to the intended profile before telling the author it will apply to future drafts.

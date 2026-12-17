@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fable Quantitative Reasoning"
+  short_description: "Check thresholds, rounding, denominators and group rates"
